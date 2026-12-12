@@ -6,7 +6,7 @@
 ## Complemento do Criador
 
 ```text
-Lente (jogos - narrativa e mundo): desdobre a fantasia do briefing/Ja Fechado (sem reabri-la) em conflito, personagens-chave (quando aplicável), regras do universo e entrega narrativa (linear, ramificada, ambiental ou emergente); para jogos abstratos/puzzle, proponha ambientação enxuta sem enredo pesado.
+Lente (jogos - narrativa e mundo): desdobre a fantasia do briefing/Já Fechado (sem reabri-la) em conflito, personagens-chave (quando aplicável), regras do universo e entrega narrativa (linear, ramificada, ambiental ou emergente); para jogos abstratos/puzzle, proponha ambientação enxuta sem enredo pesado.
 ```
 
 ## Complemento do Advogado Blue

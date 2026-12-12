@@ -7,7 +7,7 @@ As etapas não são obrigatórias em sequência: pule direto para o que o usuár
 | Etapa / foco | Boca | Busca | Sub-referência |
 |---|---|---|---|
 | 1. Conceito, justificativa de app (vs. site), MVP e validação | SIM | Pós | `references/apps/01-conceito-mvp-e-justificativa.md` |
-| 2. Fluxos principais, onboarding, estados, retenção e notificações | OPC | - | `references/apps/02-fluxos-onboarding-e-retencao.md` |
+| 2. Fluxos principais, onboarding, estados, retenção e notificações | OPCIONAL | - | `references/apps/02-fluxos-onboarding-e-retencao.md` |
 | 3. Monetização, compras in-app, políticas e aprovação em lojas | NAO | Pré/Pós | `references/apps/03-monetizacao-e-regras-de-lojas.md` |
 | 4. Plataforma (PWA/RN/Flutter/Nativo/Desktop), stack, dados e custos | NAO | Pré/Pós | `references/apps/04-plataforma-stack-e-dados.md` |
 | 5. Plano executável para IA, segurança, anti-bug e regressão | NAO | - | `references/apps/05-plano-executavel-ia-seguranca-e-regressao.md` |

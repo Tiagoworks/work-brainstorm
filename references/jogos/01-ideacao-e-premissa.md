@@ -24,5 +24,5 @@ Lente (jogos - ideação e premissa): ataque cara de cópia sem identidade próp
 ## Complemento do Juiz
 
 ```text
-Lente (jogos - ideação e premissa): ao fechar a etapa, trave em Ja Fechado: 1 frase de high concept, 1 ou 2 verbos centrais, mídia/modo/duração e o diferencial objetivo frente a jogos parecidos.
+Lente (jogos - ideação e premissa): ao fechar a etapa, trave em Já Fechado: 1 frase de high concept, 1 ou 2 verbos centrais, mídia/modo/duração e o diferencial objetivo frente a jogos parecidos.
 ```

@@ -1,8 +1,8 @@
 # Sub-referência: jogos - nome, loja e pós-lançamento
 
-**Etapa:** naming do jogo, página de loja/trailer ou plano pós-lançamento | **Boca:** SIM para naming e ganchos de loja/capa/trailer; NAO para pós-lançamento
+**Etapa:** naming do jogo, página de loja/trailer ou plano pós-lançamento | **Boca:** OPCIONAL
 **Campos obrigatórios (Criador e Juiz):** nome/território (em naming), gancho de cápsula/trailer em 1 frase (em loja) ou cadência/escopo enxuto (em pós-lançamento).
-**Protocolo naming:** siga `references/marca/naming-e-conceito.md` quando o Juiz retornar `ACAO: CHECAR_FINALISTAS`.
+**Protocolo naming:** siga `references/marca/naming-e-conceito.md` quando o Juiz retornar `ACAO: CHECAR_FINALISTAS`; acione Boca de Suvela apenas em naming ou ganchos de loja/capa/trailer (pule em pós-lançamento).
 
 ## Complemento do Criador
 
@@ -19,7 +19,7 @@ Lente (jogos - nome, loja e pós-lançamento): mostre memorabilidade e clima ime
 ## Complemento do Advogado Red
 
 ```text
-Lente (jogos - nome, loja e pós-lançamento): ataque nomes genéricos que somem na busca ou barram loja/anúncio, capa/cápsula ilegível em miniatura, página sem gameplay claro nos primeiros segundos ou pós-lançamento incompatível com a equipe travada em Ja Fechado.
+Lente (jogos - nome, loja e pós-lançamento): ataque nomes genéricos que somem na busca ou barram loja/anúncio, capa/cápsula ilegível em miniatura, página sem gameplay claro nos primeiros segundos ou pós-lançamento incompatível com a equipe travada em Já Fechado.
 ```
 
 ## Complemento do Juiz
