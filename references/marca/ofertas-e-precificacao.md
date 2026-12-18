@@ -1,6 +1,6 @@
 # Sub-referência: marca - ofertas e precificação
 
-**Etapa:** empacotamento comercial, combos, precificação percebida e garantias | **Boca:** NAO
+**Etapa:** empacotamento comercial, combos, precificação percebida e garantias | **Boca:** NÃO
 **Busca (Orquestrador):** pós-Criador (ou pré-Criador se não houver referência no briefing) para checar faixas de preço reais do nicho.
 **Campos obrigatórios (Criador e Juiz):** empacotamento principal, preço/escada comercial, o que entra e fica fora da oferta e redutor de risco (garantia/entrada).
 

@@ -1,6 +1,8 @@
 # Work Brainstorm
 
-Pedir ideias para uma IA costuma terminar sempre do mesmo jeito: ela elogia a sua primeira sugestão, gera variações parecidas e entrega um plano genérico que desmorona no primeiro teste prático. O **Work Brainstorm** é uma **Agent Skill** no padrão aberto `SKILL.md` criada para eliminar essa concordância automática por arquitetura. Ela conduz projetos do 0% ao 100% ou destrava uma etapa específica por meio de debate real entre subagentes isolados.
+Pedir ideias para uma IA costuma terminar sempre do mesmo jeito: ela elogia a sua primeira sugestão, gera variações parecidas e entrega um plano genérico que desmorona no primeiro teste prático. O **Work Brainstorm** é uma **Skill Agent** no padrão aberto `SKILL.md` criada para eliminar essa concordância automática por arquitetura, otimizada para economia de janela de contexto com carregamento progressivo. Ela conduz projetos do 0% ao 100% ou destrava uma etapa específica por meio de debate real entre subagentes isolados.
+
+**Tipo:** Skill Agent (opera em etapas obrigatórias com gates de validação e carregamento progressivo de referências para economizar janela de contexto).
 
 ## Por que essa arquitetura funciona
 
@@ -10,27 +12,29 @@ Em vez de pedir para o mesmo modelo criar, elogiar e aprovar a própria resposta
 - **Cinco papéis isolados nos bastidores:**
   1. **Boca de Suvela (sob demanda):** roda sem ler o briefing para gerar de 40 a mais de 1000 faíscas cruas quando a etapa exige divergência pesada, usando blocos ortogonais e bloqueio de lugares-comuns na abertura.
   2. **Criador:** seleciona faíscas do banco bruto, preserva sem rótulo as ideias do usuário e monta de 5 a 8 opções de eixos estruturais distintos (ou 2 a 3 arquiteturas enxutas em planos executáveis), preenchendo os campos obrigatórios da etapa.
-  3. **Advogado Blue:** defende todos os itens um por um no formato `Mecanismo concreto -> Efeito real | Depende de: ...`, sem inventar dados fora das entradas.
-  4. **Advogado Red:** ataca todos os itens um por um, classifica o risco central em `[FATAL]` ou `[CONTORNAVEL]`, marca afirmações sem fonte como `[NAO_VERIFICADO]` e aponta cópias disfarçadas como `[REPETICAO_DISFARCADA]`.
-  5. **Juiz Imparcial:** recebe somente a lista numerada, a defesa integral do Blue, a crítica integral do Red, as travas do Caderno e os fatos verificados em pesquisa rápida. Ele nunca lê o histórico da conversa nem o entusiasmo do usuário.
-- **Gate de cobertura e controle de busca:** antes de chamar o Juiz, o Orquestrador confere se Blue e Red cobriram todos os itens (`N/N`) e executa buscas na web apenas quando necessário. Na primeira rodada da conversa, a skill pede consentimento explícito antes de abrir referências, pesquisar ou disparar subagentes.
+  3. **Tribunal de Ideias (Advogado BLUE + Advogado RED isolados + Juiz Imparcial + Títulos Especialistas):**
+   - **Advogado BLUE:** defende todos os itens um por um no formato `Mecanismo concreto -> Efeito real | Depende de: ...`, sem inventar dados fora das entradas.
+     - **Advogado RED:** ataca todos os itens um por um, classifica o risco central em `[FATAL]` ou `[CONTORNAVEL]`, marca afirmações sem fonte como `[NAO_VERIFICADO]` e aponta cópias disfarçadas como `[REPETICAO_DISFARCADA]`.
+  4. **Juiz Imparcial (Tribunal de Ideias):** recebe somente a lista numerada, a defesa integral do Blue, a crítica integral do Red, as travas do Caderno e os fatos verificados em pesquisa rápida. Ele nunca lê o histórico da conversa nem o entusiasmo do usuário.
+- **Gate de cobertura e controle de busca:** antes de chamar o Juiz, o Orquestrador confere se Blue e Red cobriram todos os itens (`N/N`) e executa buscas na web apenas quando necessário. Na primeira rodada da conversa, se o usuário ainda não tiver autorizado subagentes na mensagem inicial, a skill pede confirmação antes de abrir referências ou disparar subagentes.
 
-## Dois modos de operação
+## Três modos de operação
 
 A entrada do usuário define como a sessão corre:
 
 - **Modo Conversa:** avança um bloco por vez com um **Caderno Vivo** (`Já Fechado`, `Em Debate Agora`, `Falta Fechar`) e uma Lista de Objetivos numerada. Decisões fechadas viram travas que o Red não rediscute e o Criador não repropõe, salvo reabertura explícita.
 - **Modo One-Shot:** recebe a premissa completa com restrições e percorre as etapas nos bastidores até entregar a ideia consolidada, os cortes justificados e o bloco pronto para execução. Em projetos longos (0% a 100%), fecha até 2 objetivos por turno e pede confirmação curta para seguir.
+- **Modo Expansão Cíclica:** parte da base de uma ideia trazida pelo usuário, escreve a `v0` fiel à base, dispara lotes de 15 a 30 acréscimos (`Boca de Suvela Expansor`), passa tudo pelo Tribunal (`BLUE || RED -> Juiz`), integra apenas o aprovado e só repete o ciclo quando o Tribunal prova lacuna estrutural no Mapa de Completude (com corte automático por saturação e teto de 4 ciclos).
 
 Se você já tiver uma ideia pronta e quiser apenas testá-la contra furos, a skill pula Boca de Suvela e Criador, numera os pontos originais sem reescrever e manda direto para o confronto entre Blue, Red e Juiz.
 
-## Roteamento modular com 45 referências
+## Roteamento modular com 46 referências
 
-Para manter a janela de contexto enxuta mesmo em projetos complexos, o pacote carrega apenas **uma sub-referência ativa por etapa** e troca o arquivo ao mudar de bloco:
+Otimizada para economia de janela de contexto (carregamento progressivo), a skill mantém **10 referências centrais** em `references/` e **36 especializadas** em `references/sub/`, carregando apenas **uma sub-referência ativa por etapa** e trocando o arquivo ao mudar de bloco:
 
 - **Três hubs multi-fase:** `jogos` (9 etapas, da premissa ao plano executável), `apps` (5 etapas, do conceito às regras de lojas e stack) e `sites` (5 etapas, de estrutura e copy a SEO e compliance).
 - **Nove domínios diretos:** `conteudo`, `ia-criativa`, `marca`, `produtos`, `educacao`, `eventos`, `tecnologia`, `vida` e `gestao`, roteados direto do `SKILL.md` para a sub-referência exata.
-- **Módulo de divergência:** `_boca-de-suvela.md`, carregado apenas quando a etapa pede volume alto de faíscas ou quando você solicita divergência ampla.
+- **Módulos de protocolo:** `_boca-de-suvela.md` (divergência em alto volume) e `_expansao-ciclica.md` (expansão aditiva em ciclos sobre uma ideia-base com travas anti-inchaço).
 
 ## Exemplos de pedidos que acionam a skill
 
@@ -56,21 +60,26 @@ work-brainstorm/
 ├── .gitignore
 └── references/
     ├── _boca-de-suvela.md
+    ├── _expansao-ciclica.md
     ├── apps-e-software.md
     ├── jogos-e-mecanicas.md
     ├── sites-e-landing-pages.md
-    ├── apps/          (5 etapas)
-    ├── jogos/         (9 etapas)
-    ├── sites/         (5 etapas)
-    ├── conteudo/      (3 guias)
-    ├── educacao/      (2 guias)
-    ├── eventos/       (2 guias)
-    ├── gestao/        (2 guias)
-    ├── ia-criativa/   (3 guias)
-    ├── marca/         (3 guias)
-    ├── produtos/      (3 guias)
-    ├── tecnologia/    (2 guias)
-    └── vida/          (2 guias)
+    ├── conteudo/      (2 guias centrais)
+    ├── marca/         (2 guias centrais)
+    ├── produtos/      (1 guia central)
+    └── sub/           (36 referências especializadas sob demanda)
+        ├── apps/          (5 etapas)
+        ├── jogos/         (9 etapas)
+        ├── sites/         (5 etapas)
+        ├── conteudo/      (1 guia)
+        ├── educacao/      (2 guias)
+        ├── eventos/       (2 guias)
+        ├── gestao/        (2 guias)
+        ├── ia-criativa/   (3 guias)
+        ├── marca/         (1 guia)
+        ├── produtos/      (2 guias)
+        ├── tecnologia/    (2 guias)
+        └── vida/          (2 guias)
 ```
 
 ## Requisitos e instalação
